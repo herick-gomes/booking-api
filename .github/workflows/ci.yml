@@ -108,10 +108,9 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:5173/ | grep -q 'Agenda'
       - name: Verify seeded businesses through web reverse proxy
         run: |
-          docker compose exec -T api python scripts/demo.py
           docker compose exec -T api python -m scripts.seed_showcase
           docker compose exec -T api python -m scripts.seed_showcase
-          curl --fail --silent --show-error http://127.0.0.1:5173/api/businesses | python3 -c 'import sys,json; b=json.load(sys.stdin); assert isinstance(b,list) and len(b)>0, b; print("Public businesses visible:",len(b))'
+          curl --fail --silent --show-error http://127.0.0.1:5173/api/businesses | python3 -c 'import sys,json; b=json.load(sys.stdin); assert isinstance(b,list) and {x["name"] for x in b}=={"Ponto Movimento","Ateliê das Ideias","Espaço Saber"}, b; print("Fictional businesses visible:",len(b))'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -10,10 +10,10 @@ test('desktop: real API booking, authenticated session and cancellation', async 
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: 'e2e-artifacts/desktop-home.png', fullPage: true, animations: 'disabled' })
 
-  // scripts/demo.py creates the business in the disposable database.
-  await page.getByRole('button', { name: /Studio Demo/ }).first().click()
-  await page.getByRole('button', { name: /Ana Demo/ }).first().click()
-  await page.getByRole('button', { name: /Personal training/ }).first().click()
+  // The local-only showcase script seeds fictional businesses in the disposable database.
+  await page.getByRole('button', { name: /Ponto Movimento/ }).first().click()
+  await page.getByRole('button', { name: /Camila Rocha/ }).first().click()
+  await page.getByRole('button', { name: /Avaliação física/ }).first().click()
 
   const bookingDay = addDays(localDay('America/Sao_Paulo'), 3)
   await page.locator('#booking-date').fill(bookingDay)
@@ -56,11 +56,11 @@ test('mobile: accessible navigation, responsive calendar and usable login dialog
   await expect(page.getByRole('button', { name: /Ponto Movimento/ })).toBeVisible()
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: 'e2e-artifacts/mobile-home.png', fullPage: true, animations: 'disabled' })
-  await expect(page.getByRole('button', { name: /Studio Demo/ }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: /Ponto Movimento/ }).first()).toBeVisible()
 
-  await page.getByRole('button', { name: /Studio Demo/ }).first().click()
-  await page.getByRole('button', { name: /Ana Demo/ }).first().click()
-  await page.getByRole('button', { name: /Personal training/ }).first().click()
+  await page.getByRole('button', { name: /Ponto Movimento/ }).first().click()
+  await page.getByRole('button', { name: /Camila Rocha/ }).first().click()
+  await page.getByRole('button', { name: /Avaliação física/ }).first().click()
   await page.locator('#booking-date').fill(addDays(localDay('America/Sao_Paulo'), 3))
   await expect(page.getByRole('button', { name: '10:00', exact: true })).toBeVisible()
 

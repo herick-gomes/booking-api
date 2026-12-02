@@ -14,13 +14,13 @@ A maneira mais simples de testar o fluxo completo é iniciar os serviços **API,
 
 Abra **http://127.0.0.1:5173**. A interface é servida por Nginx, que encaminha /api/* para o container FastAPI sem expor CORS ao navegador.
 
-Para criar dados fictícios quando o banco estiver vazio:
-
-    docker compose exec api python scripts/demo.py
-
-Para deixar o catálogo mais completo, com três estabelecimentos inteiramente fictícios, execute também:
+Para preparar o catálogo visual da demonstração (três estabelecimentos fictícios, com horários e serviços):
 
     docker compose exec api python -m scripts.seed_showcase
+
+Para validar separadamente o fluxo técnico de fila de espera, concorrência e notificações, o projeto também inclui:
+
+    docker compose exec api python scripts/demo.py
 
 Esse segundo script é idempotente (pode ser repetido sem duplicar), e só permite execução em ENVIRONMENT=local. Ele nunca é usado automaticamente num banco de produção.
 
