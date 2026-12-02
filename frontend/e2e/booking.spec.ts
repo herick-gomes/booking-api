@@ -103,3 +103,62 @@ test('responsive breakpoints: no horizontal overflow from 320px to wide monitors
     }
   }
 })
+
+
+test('owner dashboard: create own business, professional, service and weekly calendar', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Gestão' }).click()
+  await expect(page.getByRole('dialog', { name: 'Bem-vindo de volta' })).toBeVisible()
+  await page.getByRole('button', { name: 'Primeira vez? Criar conta' }).click()
+  const username = 'ownerui_' + Date.now().toString(36)
+  await page.locator('#booking-username').fill(username)
+  await page.locator('#booking-password').fill('example-owner-password-2026')
+  await page.getByRole('button', { name: 'Criar conta e entrar' }).click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+
+  await expect(page.getByRole('heading', { name: 'Sua agenda, sob controle.' })).toBeVisible()
+  await expect(page.getByText('Você ainda não possui estabelecimentos.')).toBeVisible()
+
+  const businessName = 'Studio do Portfólio'
+  await page.getByPlaceholder('Ex.: Meu estúdio').fill(businessName)
+  await page.getByRole('button', { name: 'Criar estabelecimento' }).click()
+  await expect(page.getByRole('button', { name: /Studio do Portfólio/ })).toBeVisible()
+
+  await page.getByPlaceholder('Ex.: Camila Rocha').fill('Joana Automação')
+  await page.getByRole('button', { name: 'Adicionar', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Joana Automação' })).toBeVisible()
+
+  await page.getByPlaceholder('Ex.: Aula individual').fill('Sessão de teste')
+  await page.getByRole('button', { name: 'Cadastrar serviço' }).click()
+  const service = page.locator('.owner-service').filter({ hasText: 'Sessão de teste' })
+  await expect(service.getByText('Ativo')).toBeVisible()
+  await service.getByRole('button', { name: 'Editar nome e preço' }).click()
+  await service.getByRole('textbox', { name: 'Nome' }).fill('Sessão de mentoria')
+  await service.getByRole('spinbutton', { name: 'Preço (R$)' }).fill('125')
+  await service.getByRole('button', { name: 'Salvar alterações' }).click()
+  await expect(page.locator('.owner-service').filter({ hasText: 'Sessão de mentoria' })).toBeVisible()
+
+  const renamed = page.locator('.owner-service').filter({ hasText: 'Sessão de mentoria' })
+  await renamed.getByRole('button', { name: 'Desativar' }).click()
+  await expect(renamed.getByText('Inativo')).toBeVisible()
+  await renamed.getByRole('button', { name: 'Reativar' }).click()
+  await expect(renamed.getByText('Ativo')).toBeVisible()
+
+  await page.getByRole('button', { name: '+ Período' }).first().click()
+  await expect(page.getByLabel('Início Segunda')).toHaveValue('09:00')
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Salvar horário semanal' }).click()
+  await expect(page.getByText('Agenda semanal salva.')).toBeVisible()
+
+  await page.screenshot({ path: 'e2e-artifacts/desktop-owner-dashboard.png', fullPage: true, animations: 'disabled' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  const overflow = await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth
+  )
+  expect(overflow, 'Owner dashboard should fit a 390px mobile viewport').toBeLessThanOrEqual(1)
+  await page.screenshot({ path: 'e2e-artifacts/mobile-owner-dashboard.png', fullPage: true, animations: 'disabled' })
+
+  await page.getByRole('button', { name: 'Sair' }).click()
+  await expect(page.getByRole('heading', { name: 'Gerencie seus atendimentos' })).toBeVisible()
+})
