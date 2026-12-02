@@ -492,7 +492,7 @@ function App() {
 }
 
 function asMessage(error: unknown): string {
-  return error instanceof Error ? error.message : t("Não foi possível completar a solicitação.")
+  return error instanceof Error ? error.message : 'Não foi possível completar a solicitação.'
 }
 
 export default App
