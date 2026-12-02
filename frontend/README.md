@@ -18,7 +18,13 @@ Para criar dados fictícios quando o banco estiver vazio:
 
     docker compose exec api python scripts/demo.py
 
-O script adiciona registros demonstrativos; não rode repetidamente se não precisar de mais dados. Para encerrar sem apagar volumes e reservas: docker compose --profile web down.
+Para deixar o catálogo mais completo, com três estabelecimentos inteiramente fictícios, execute também:
+
+    docker compose exec api python scripts/seed_showcase.py
+
+Esse segundo script é idempotente (pode ser repetido sem duplicar), e só permite execução em ENVIRONMENT=local. Ele nunca é usado automaticamente num banco de produção.
+
+O script funcional demo.py adiciona registros demonstrativos; não rode repetidamente se não precisar de mais dados. Para encerrar sem apagar volumes e reservas: docker compose --profile web down.
 
 **Importante:** a configuração é de desenvolvimento local e usa credenciais locais. Não publique este Compose diretamente na internet. Em produção, seria necessário tratar HTTPS, proxy confiável, rate limiting por cliente, JWT_SECRET, backups e monitoramento.
 

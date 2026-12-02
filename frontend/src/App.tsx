@@ -42,6 +42,13 @@ function App() {
   const [appointmentLoading, setAppointmentLoading] = useState(false)
 
   const timezone = selectedBusiness?.timezone || 'America/Sao_Paulo'
+  const heroNow = new Date()
+  const heroWeekday = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long', timeZone: deviceZone
+  }).format(heroNow).toUpperCase()
+  const heroDay = new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit', timeZone: deviceZone
+  }).format(heroNow)
   const today = localDay(timezone)
   const maxDay = addDays(today, 89)
 
@@ -267,7 +274,7 @@ function App() {
             <div className="hero-art" aria-hidden="true">
               <div className="art-orbit art-orbit-one" />
               <div className="art-orbit art-orbit-two" />
-              <div className="floating-card card-one"><span>QUARTA-FEIRA</span><strong>02</strong><small>Seu tempo bem planejado</small></div>
+              <div className="floating-card card-one"><span>{heroWeekday}</span><strong>{heroDay}</strong><small>Seu tempo bem planejado</small></div>
               <div className="floating-card card-two"><span className="check-bubble">✓</span><div><b>Horário reservado</b><small>Prático e organizado</small></div></div>
               <div className="art-spark">✳</div>
             </div>

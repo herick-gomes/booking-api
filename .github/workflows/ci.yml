@@ -108,6 +108,8 @@ jobs:
       - name: Verify seeded businesses through web reverse proxy
         run: |
           docker compose exec -T api python scripts/demo.py
+          docker compose exec -T api python scripts/seed_showcase.py
+          docker compose exec -T api python scripts/seed_showcase.py
           curl --fail --silent --show-error http://127.0.0.1:5173/api/businesses | python3 -c 'import sys,json; b=json.load(sys.stdin); assert isinstance(b,list) and len(b)>0, b; print("Public businesses visible:",len(b))'
       - uses: actions/setup-node@v4
         with:

@@ -6,6 +6,9 @@ test('desktop: real API booking, authenticated session and cancellation', async 
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /Seu próximo horário/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Agende do seu jeito' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Ponto Movimento/ })).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: 'e2e-artifacts/desktop-home.png', fullPage: true, animations: 'disabled' })
 
   // scripts/demo.py creates the business in the disposable database.
   await page.getByRole('button', { name: /Studio Demo/ }).first().click()
@@ -18,6 +21,7 @@ test('desktop: real API booking, authenticated session and cancellation', async 
   await expect(slot).toBeVisible()
   await slot.click()
   await expect(page.getByRole('button', { name: 'Entrar para agendar' })).toBeEnabled()
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: 'e2e-artifacts/desktop-service-selection.png', fullPage: true, animations: 'disabled' })
 
   await page.getByRole('button', { name: 'Entrar para agendar' }).click()
@@ -36,6 +40,7 @@ test('desktop: real API booking, authenticated session and cancellation', async 
   await expect(page.getByRole('heading', { name: 'Meus horários' })).toBeVisible()
   await expect(page.getByText('Agendamento demonstrativo confirmado!', { exact: false })).toBeVisible()
   await expect(page.getByText('Confirmado', { exact: true })).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: 'e2e-artifacts/desktop-confirmed-booking.png', fullPage: true, animations: 'disabled' })
 
   page.once('dialog', (dialog) => dialog.accept())
@@ -48,6 +53,9 @@ test('mobile: accessible navigation, responsive calendar and usable login dialog
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /Seu próximo horário/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Agende do seu jeito' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Ponto Movimento/ })).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: 'e2e-artifacts/mobile-home.png', fullPage: true, animations: 'disabled' })
   await expect(page.getByRole('button', { name: /Studio Demo/ }).first()).toBeVisible()
 
   await page.getByRole('button', { name: /Studio Demo/ }).first().click()
@@ -60,6 +68,7 @@ test('mobile: accessible navigation, responsive calendar and usable login dialog
     Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)
   )
   expect(overflow, 'No horizontal scroll should be needed on 390px mobile').toBeLessThanOrEqual(1)
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: 'e2e-artifacts/mobile-service-selection.png', fullPage: true, animations: 'disabled' })
 
   await page.getByRole('button', { name: 'Entrar / cadastrar' }).click()
