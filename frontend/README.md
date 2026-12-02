@@ -10,7 +10,9 @@ As novas listas privadas usam `GET /owner/businesses` e `GET /owner/professional
 
 **Projeto de portfólio:** sem pagamentos, envios de e-mail, notificações reais ou atendimento comercial.
 
-## Demonstração gratuita opcional (não hospedada ainda)
+## Demonstração pública gratuita
+
+[Abrir a demonstração](https://booking-portfolio-demo-gsy8.onrender.com/). O código na main oferece inglês (padrão), português e espanhol, com preferência persistida no navegador.
 
 Há uma [configuração de publicação gratuita](../docs/custo-zero-render.md) para React e FastAPI no **mesmo serviço Render Free** com banco externo Neon e Redis Upstash, sem cobrança contratada. O aviso da interface informa que os lembretes de segundo plano **não são processados** nessa hospedagem reduzida. A versão Docker abaixo continua sendo a demonstração completa e reproduzível.
 
@@ -81,4 +83,4 @@ Abra **http://127.0.0.1:5173**. Recomendado: Node 22+ com npm 11.6 ou superior. 
 
 O cliente web **já inclui painel administrativo de estabelecimentos** (Gestão). Ainda não possui telas de remarcação, entrada na lista de espera ou notificações em tempo real; algumas dessas regras existem no backend. Testes reais de navegador são automatizados no GitHub Actions.
 
-**Não há deploy público do Booking Full Stack neste passo.** Para publicar, precisamos de hospedagem segura e separada para API, PostgreSQL, Redis, worker e dispatcher, além de HTTPS, origem permitida e uma base isolada com dados fictícios.
+**A demonstração pública é reduzida.** Para publicar o fluxo completo de produção, seriam necessários infraestrutura persistente, workers, configuração de segurança e monitoramento.
