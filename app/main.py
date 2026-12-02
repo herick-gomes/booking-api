@@ -117,11 +117,7 @@ def businesses(db: DB, offset: Page = 0, limit: Limit = 50):
 def owner_businesses(db: DB, user: CurrentUser, offset: Page = 0, limit: Limit = 50):
     """List only the businesses owned by the current user."""
     return db.scalars(
-        select(Business)
-        .where(Business.owner_id == user.id)
-        .order_by(Business.id)
-        .offset(offset)
-        .limit(limit)
+        select(Business).where(Business.owner_id == user.id).order_by(Business.id).offset(offset).limit(limit)
     ).all()
 
 
