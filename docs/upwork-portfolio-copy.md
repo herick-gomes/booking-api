@@ -1,6 +1,6 @@
 # Booking — texto de apoio para portfólio / Upwork
 
-> **Important:** This is an independent project using fictional data, **not** paid client work. The backend and frontend are tested locally. A permanent public website is not available yet; link to the GitHub code and real screenshots rather than claiming a hosted live demo.
+> **Important:** This is an independent project using fictional data, **not** paid client work. The backend and frontend are tested locally. A [limited free showcase](https://booking-portfolio-demo-gsy8.onrender.com/) is available; it may take time to wake up and does not process background reminders. The full stack is validated locally and in CI.
 
 ## English — suggested portfolio listing
 
@@ -38,6 +38,6 @@ O painel de Gestão permite cadastrar estabelecimentos, profissionais e serviço
 
 Realizei testes automatizados com Pytest, Docker, GitHub Actions e Playwright em navegadores desktop e mobile.
 
-O sistema é um projeto de portfólio com dados fictícios, ainda sem hospedagem pública permanente.
+O sistema é um projeto de portfólio com dados fictícios, com demonstração pública gratuita reduzida, sem processamento de lembretes em segundo plano.
 
 **Link do projeto:** https://github.com/herick-gomes/booking-api

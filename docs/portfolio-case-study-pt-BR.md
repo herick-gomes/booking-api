@@ -1,7 +1,7 @@
 # Booking Full Stack — estudo de caso
 
 **Tipo:** Projeto autoral para portfólio, usando dados fictícios  
-**Situação:** Funcional e testado localmente; ainda sem demonstração pública hospedada ou clientes reais  
+**Situação:** Funcional e testado localmente e em CI; [demonstração pública reduzida](https://booking-portfolio-demo-gsy8.onrender.com/); sem clientes reais  
 **Repositório:** [Booking API / Full Stack](https://github.com/herick-gomes/booking-api)  
 **Tecnologias:** React, TypeScript, Vite, Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Redis, RQ, Docker, Nginx, Playwright, Pytest e GitHub Actions
 
@@ -69,6 +69,6 @@ docker compose --profile web down
 
 Hospedagem HTTPS e proteção do proxy, controle de custos, backup/monitoramento, recuperação de conta, perfis de acesso de funcionários, notificações externas e telas de remarcação/lista de espera.
 
-[Plano de hospedagem e segurança](deployment-pt-BR.md). O projeto ainda **não está hospedado publicamente**; isso exige uma infraestrutura persistente para API, PostgreSQL, Redis e workers.
+[Plano de hospedagem e segurança](deployment-pt-BR.md). A demonstração gratuita está hospedada, mas o fluxo completo com workers exige infraestrutura persistente. O código oferece interface em inglês, português e espanhol, com preferência de idioma persistida.
 
 **Apresentação para o Upwork:** projeto pessoal de demonstração, que comprova desenvolvimento frontend, backend, banco de dados, autenticação, testes e arquitetura de agendamentos. Não é um trabalho contratado nem um produto em operação.

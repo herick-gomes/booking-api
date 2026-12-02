@@ -1,7 +1,7 @@
 # Booking Full Stack — case study (English)
 
 **Type:** Independent, fictional-data portfolio project  
-**Status:** Functional, tested locally; no publicly hosted demo or real customers  
+**Status:** Functional, tested locally and in CI; [limited public demo](https://booking-portfolio-demo-gsy8.onrender.com/); no real customers  
 **Code:** [GitHub — booking-api](https://github.com/herick-gomes/booking-api)  
 **Technologies:** React, TypeScript, Vite, FastAPI, Python, PostgreSQL, SQLAlchemy, Alembic, Redis, RQ, Docker, Nginx, Playwright, Pytest, GitHub Actions
 
@@ -71,6 +71,8 @@ Automated coverage and screenshots validate **the demonstrated scenarios**, not 
 
 ## Reproduce the demonstration
 
+The code supports a persistent English (default), Portuguese and Spanish interface with locale-aware dates and BRL formatting.
+
 Requirements: Docker Desktop and Docker Compose.
 
 ```bash
@@ -97,7 +99,7 @@ The repository includes additional end-to-end API examples. No real payment prov
 - Add customer-facing UI for existing API capabilities such as rescheduling, waitlist opt-in and reminders.
 - Expand accessibility and browser coverage and monitor background-job retries and dead letters.
 
-A [deployment/security checklist](deployment-pt-BR.md) describes the blockers before a publicly accessible service. **No public demo is currently online.**
+A [deployment/security checklist](deployment-pt-BR.md) describes the blockers before a publicly accessible service. The free public showcase is a reduced demonstration without background delivery, not a production deployment.
 
 ## Portfolio positioning
 
