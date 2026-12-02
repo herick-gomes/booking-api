@@ -6,6 +6,22 @@ Interface responsiva para demonstrar os agendamentos da [Booking API](https://gi
 
 **Projeto de portfólio:** sem pagamentos, envios de e-mail, notificações reais ou atendimento comercial.
 
+## Abrir tudo com um comando (Docker)
+
+A maneira mais simples de testar o fluxo completo é iniciar os serviços **API, PostgreSQL, Redis, worker, dispatcher e frontend** ao mesmo tempo:
+
+    docker compose --profile web up -d --build
+
+Abra **http://127.0.0.1:5173**. A interface é servida por Nginx, que encaminha /api/* para o container FastAPI sem expor CORS ao navegador.
+
+Para criar dados fictícios quando o banco estiver vazio:
+
+    docker compose exec api python scripts/demo.py
+
+O script adiciona registros demonstrativos; não rode repetidamente se não precisar de mais dados. Para encerrar sem apagar volumes e reservas: docker compose --profile web down.
+
+**Importante:** a configuração é de desenvolvimento local e usa credenciais locais. Não publique este Compose diretamente na internet. Em produção, seria necessário tratar HTTPS, proxy confiável, rate limiting por cliente, JWT_SECRET, backups e monitoramento.
+
 ## Rodar no Windows
 
 Abra o Docker Desktop e, na raiz do repositório, use o PowerShell:
