@@ -36,7 +36,7 @@ jobs:
             sleep 2
           done
           curl --fail --silent --show-error http://127.0.0.1:5173/api/ready
-          curl --fail --silent --show-error http://127.0.0.1:5173/ | grep -q 'Booking'
+          curl --fail --silent --show-error http://127.0.0.1:5173/ | grep -q 'Agenda'
       - name: Verify seeded businesses through web reverse proxy
         run: |
           docker compose exec -T api python scripts/demo.py
