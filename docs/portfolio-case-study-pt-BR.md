@@ -23,7 +23,7 @@ Os recursos de remarcação e lista de espera já existem na API, mas ainda não
 
 ## Arquitetura
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     Navegador --> React
     React --> Nginx
@@ -34,7 +34,7 @@ flowchart LR
     Dispatcher --> Redis
     Redis --> Worker
     Worker --> PostgreSQL
-\`\`\`
+```
 
 **Decisão importante:** mostrar um horário não significa reservá-lo. O servidor revalida os horários dentro de uma transação, e as restrições no banco impedem duas reservas confirmadas simultaneamente.
 
@@ -50,20 +50,20 @@ A CI executa quatro grupos de verificações: Python e migrações, testes e bui
 
 Com Docker Desktop aberto:
 
-\`\`\`powershell
+```powershell
 git clone https://github.com/herick-gomes/booking-api.git
 cd booking-api
 docker compose --profile web up -d --build
 docker compose exec api python -m scripts.seed_showcase
-\`\`\`
+```
 
 Interface: **http://127.0.0.1:5173**. Documentação da API: **http://127.0.0.1:8000/docs**.
 
 Para encerrar sem apagar os dados locais:
 
-\`\`\`powershell
+```powershell
 docker compose --profile web down
-\`\`\`
+```
 
 ## Próximas melhorias antes de um uso comercial
 

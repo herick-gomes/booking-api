@@ -38,7 +38,7 @@ I created a portfolio application to explore those problems end to end, combinin
 
 ## System design
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
   User[Customer or owner] --> UI[React / TypeScript]
   UI --> Proxy[Nginx reverse proxy]
@@ -50,7 +50,7 @@ flowchart LR
   Dispatcher --> Redis
   Redis --> Worker[RQ worker]
   Worker --> PG
-\`\`\`
+```
 
 **Key engineering decision:** A slot displayed in the browser is not reserved. A booking transaction rechecks availability and database invariants under a lock. A conflicting request fails rather than generating two confirmations.
 
@@ -73,20 +73,20 @@ Automated coverage and screenshots validate **the demonstrated scenarios**, not 
 
 Requirements: Docker Desktop and Docker Compose.
 
-\`\`\`bash
+```bash
 git clone https://github.com/herick-gomes/booking-api.git
 cd booking-api
 docker compose --profile web up -d --build
 docker compose exec api python -m scripts.seed_showcase
-\`\`\`
+```
 
 Open **http://127.0.0.1:5173** for the React app and **http://127.0.0.1:8000/docs** for interactive API documentation. The showcase seed inserts fictional businesses and is idempotent/local-only.
 
 To stop the stack while preserving local data:
 
-\`\`\`bash
+```bash
 docker compose --profile web down
-\`\`\`
+```
 
 The repository includes additional end-to-end API examples. No real payment provider, message delivery service or production database is used.
 
