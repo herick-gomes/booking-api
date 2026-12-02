@@ -1,4 +1,5 @@
 """Single-origin portfolio showcase: compiled React + the existing FastAPI API."""
+
 from pathlib import Path
 
 from fastapi import FastAPI

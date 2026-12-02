@@ -1,4 +1,5 @@
 """Explicitly enabled fictional catalogue bootstrap for the free hosted demo."""
+
 import os
 
 from app.config import get_settings
