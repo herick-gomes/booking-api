@@ -46,6 +46,16 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+  web:
+    profiles: ["web"]
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      api:
+        condition: service_started
+    restart: unless-stopped
   worker:
     <<: *app
     command: ["sh", "-c", "rq worker booking --url \"$$REDIS_URL\" --with-scheduler"]

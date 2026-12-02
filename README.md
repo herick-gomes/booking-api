@@ -19,6 +19,12 @@ It is a portfolio project with fictional data, not a service operating for real 
 - JWT sessions can be revoked immediately. Owner operations, customer bookings and notifications are scoped to the authenticated user.
 - API documentation is generated at `/docs` and `/redoc`.
 
+## React + TypeScript booking interface
+
+A new responsive [web frontend](frontend/README.md) consumes this API's real business, professional, service, availability, authentication and booking endpoints. It supports booking and cancellation for a signed-in demo customer. The backend remains the source of truth, and the frontend has its own build/tests.
+
+**Status:** local integration MVP on a feature branch, **not** a publicly hosted full-stack demo. The owner dashboard and UI for waitlists and rescheduling are subsequent milestones.
+
 ## Try it locally
 
 Requirements: Git and Docker Desktop with Docker Compose. On Windows, open Docker Desktop first.
@@ -107,6 +113,10 @@ ruff format --check .
 ```
 
 The CI also checks migration upgrade/downgrade, schema drift, a Docker Compose HTTP flow, and delivery through the separate worker and dispatcher. Initial local validation: **50 tests passed, 97.96% statement coverage**. Coverage is not a claim that every concurrency or production failure has been proven safe.
+
+## Hosting readiness
+
+The [public-deployment checklist and December 2026 cost comparison](docs/deployment-pt-BR.md) explain why the complete API + database + Redis + queue workers is not yet on a permanent public URL. No paid service is provisioned by this repository.
 
 ## Scope and next steps
 

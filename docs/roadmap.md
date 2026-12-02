@@ -11,7 +11,7 @@
 
 ## Next useful milestone
 
-A React/TypeScript client with public service discovery, a booking calendar, customer appointments and an owner dashboard. Keep business rules in the API and use its generated OpenAPI schema for client types. Add browser tests that exercise a real API and database.
+A React/TypeScript customer client is implemented in [frontend/](../frontend/README.md): public discovery, API-backed availability, registration/login, bookings and cancellations. Chromium desktop/mobile tests now exercise the **real Docker API and disposable PostgreSQL/Redis**, including booking creation and cancellation. A local-only showcase seed creates varied fictional services without touching production. The next iteration is owner management, rescheduling, opt-in waitlist UI and generated OpenAPI client types. Keep business rules in the API.
 
 ## Before a public demonstration
 
