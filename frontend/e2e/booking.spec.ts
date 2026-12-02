@@ -4,6 +4,7 @@ import { addDays, localDay } from '../src/date'
 test('desktop: real API booking, authenticated session and cancellation', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
+  await page.getByLabel('Language / Idioma').selectOption('pt')
   await expect(page.getByRole('heading', { name: /Seu próximo horário/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Agende do seu jeito' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Ponto Movimento/ })).toBeVisible()
@@ -51,6 +52,7 @@ test('desktop: real API booking, authenticated session and cancellation', async 
 test('mobile: accessible navigation, responsive calendar and usable login dialog', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
+  await page.getByLabel('Language / Idioma').selectOption('pt')
   await expect(page.getByRole('heading', { name: /Seu próximo horário/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Agende do seu jeito' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Ponto Movimento/ })).toBeVisible()
@@ -81,6 +83,7 @@ test('mobile: accessible navigation, responsive calendar and usable login dialog
 
 test('responsive breakpoints: no horizontal overflow from 320px to wide monitors', async ({ page }) => {
   await page.goto('/')
+  await page.getByLabel('Language / Idioma').selectOption('pt')
   await expect(page.getByRole('heading', { name: /Seu próximo horário/ })).toBeVisible()
 
   for (const width of [320, 375, 768, 1024, 1920]) {
@@ -108,6 +111,7 @@ test('responsive breakpoints: no horizontal overflow from 320px to wide monitors
 test('owner dashboard: create own business, professional, service and weekly calendar', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
+  await page.getByLabel('Language / Idioma').selectOption('pt')
   await page.getByRole('button', { name: 'Gestão' }).click()
   await expect(page.getByRole('dialog', { name: 'Bem-vindo de volta' })).toBeVisible()
   await page.getByRole('button', { name: 'Primeira vez? Criar conta' }).click()
@@ -169,4 +173,27 @@ test('owner dashboard: create own business, professional, service and weekly cal
 
   await page.getByRole('button', { name: 'Sair' }).click()
   await expect(page.getByRole('heading', { name: 'Gerencie seus atendimentos' })).toBeVisible()
+})
+
+
+test('language selector defaults to English and persists Spanish and Portuguese', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: /Your next appointment/ })).toBeVisible()
+  const selector = page.getByLabel('Language / Idioma')
+  await selector.selectOption('es')
+  await expect(page.getByRole('heading', { name: /Tu próxima cita/ })).toBeVisible()
+  await page.reload()
+  await expect(selector).toHaveValue('es')
+  await page.getByRole('button', { name: 'Entrar / registrarse' }).click()
+  await expect(page.getByRole('dialog', { name: 'Bienvenido de nuevo' })).toBeVisible()
+  await page.getByRole('button', { name: 'Cerrar acceso' }).click()
+  await selector.selectOption('pt')
+  await expect(page.getByRole('heading', { name: /Seu próximo horário/ })).toBeVisible()
+  await selector.selectOption('en')
+  await expect(page.getByRole('heading', { name: /Your next appointment/ })).toBeVisible()
+  for (const language of ['en', 'es', 'pt']) {
+    await selector.selectOption(language)
+    await page.setViewportSize({ width: 320, height: 844 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+  }
 })

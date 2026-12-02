@@ -16,25 +16,25 @@ export function addDays(isoDay: string, days: number): string {
   return date.toISOString().slice(0, 10)
 }
 
-export function prettyDay(day: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
+export function prettyDay(day: string, locale = 'pt-BR'): string {
+  return new Intl.DateTimeFormat(locale, {
     weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC'
   }).format(new Date(day + 'T12:00:00Z'))
 }
 
-export function formatTime(isoDate: string, timeZone: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
+export function formatTime(isoDate: string, timeZone: string, locale = 'pt-BR'): string {
+  return new Intl.DateTimeFormat(locale, {
     hour: '2-digit', minute: '2-digit', hour12: false, timeZone
   }).format(new Date(isoDate))
 }
 
-export function formatDateTime(isoDate: string, timeZone: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
+export function formatDateTime(isoDate: string, timeZone: string, locale = 'pt-BR'): string {
+  return new Intl.DateTimeFormat(locale, {
     day: '2-digit', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit', timeZone
   }).format(new Date(isoDate))
 }
 
-export function formatPrice(price: string | number): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(price))
+export function formatPrice(price: string | number, locale = 'pt-BR'): string {
+  return new Intl.NumberFormat(locale, { style: 'currency', currency: 'BRL' }).format(Number(price))
 }
