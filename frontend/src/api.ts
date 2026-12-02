@@ -1,4 +1,4 @@
-import type { Business, Professional, Service, Slot, Token, User, Booking } from './types'
+import type { Business, Professional, Service, Slot, Token, User, Booking, ScheduleWindow } from './types'
 
 const base = (import.meta.env.VITE_BOOKING_API_URL || '/api').replace(/\/+$/, '')
 
@@ -50,6 +50,33 @@ export async function request<T>(
 }
 
 export const bookingApi = {
+  ownerBusinesses: (token: string) => request<Business[]>('/owner/businesses?limit=100', {}, token),
+  createBusiness: (name: string, timezone: string, token: string) =>
+    request<Business>('/businesses', {
+      method: 'POST', body: JSON.stringify({ name, timezone })
+    }, token),
+  createProfessional: (businessId: number, name: string, token: string) =>
+    request<Professional>('/businesses/' + businessId + '/professionals', {
+      method: 'POST', body: JSON.stringify({ name })
+    }, token),
+  ownerServices: (professionalId: number, token: string) =>
+    request<Service[]>('/owner/professionals/' + professionalId + '/services?limit=100', {}, token),
+  createService: (professionalId: number, name: string, durationMinutes: number, price: string, token: string) =>
+    request<Service>('/professionals/' + professionalId + '/services', {
+      method: 'POST', body: JSON.stringify({ name, duration_minutes: durationMinutes, price })
+    }, token),
+  updateService: (serviceId: number, changes: { name?: string; price?: string; active?: boolean }, token: string) =>
+    request<Service>('/services/' + serviceId, {
+      method: 'PATCH', body: JSON.stringify(changes)
+    }, token),
+  ownerHours: (professionalId: number) =>
+    request<ScheduleWindow[]>('/professionals/' + professionalId + '/hours'),
+  replaceHours: (professionalId: number, windows: ScheduleWindow[], token: string) =>
+    request<void>('/professionals/' + professionalId + '/hours', {
+      method: 'PUT', body: JSON.stringify({ windows })
+    }, token),
+  ownerCalendar: (professionalId: number, token: string) =>
+    request<Booking[]>('/professionals/' + professionalId + '/bookings?limit=100', {}, token),
   businesses: () => request<Business[]>('/businesses?limit=100'),
   professionals: (businessId: number) =>
     request<Professional[]>('/businesses/' + businessId + '/professionals?limit=100'),
