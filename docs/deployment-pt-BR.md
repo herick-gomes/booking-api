@@ -74,4 +74,4 @@ Visite **http://127.0.0.1:5173**. O catálogo demonstrativo é fictício, e nenh
 
 ## Próxima entrega de portfólio
 
-Depois que o deploy público estiver estável: capturar telas reais, adicionar [estudo de caso bilíngue](../README.md), explicar decisões de concorrência e fila de espera, e publicar no Upwork como **projeto próprio**, nunca como sistema contratado ou serviço de produção.
+Já estão disponíveis o [estudo de caso em português](portfolio-case-study-pt-BR.md), a [versão em inglês](portfolio-case-study-en.md), o [texto para portfólio do Upwork](upwork-portfolio-copy.md) e as capturas de testes reais nos artefatos do GitHub Actions (retenção temporária). Após uma eventual publicação pública, validar a URL e apresentar o projeto no Upwork como **projeto próprio**, nunca como sistema contratado ou serviço de produção.
