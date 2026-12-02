@@ -1,0 +1,14 @@
+#!/bin/sh
+# Only used in the free showcase, not local Docker Compose.
+set -eu
+
+# Free Render has no one-off migration shell. Fail closed if migrations fail.
+alembic upgrade head
+
+# Idempotent fictional data, explicitly opted into by the Blueprint.
+if [ "$ENABLE_PUBLIC_SHOWCASE" = "true" ]; then
+  python -m scripts.seed_free_demo
+fi
+
+# No separate RQ worker/dispatcher in the sleeping free showcase.
+exec uvicorn app.free_demo:app --host 0.0.0.0 --port "$PORT" --no-proxy-headers

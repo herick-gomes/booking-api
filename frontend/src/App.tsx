@@ -276,7 +276,12 @@ function App() {
                 <span><Icon name="check" /> Veja a disponibilidade</span>
                 <span><Icon name="check" /> Confirme online</span>
               </div>
-              <div className="hero-disclaimer">Portfólio: agendamentos fictícios, sem cobrança ou atendimento real.</div>
+              <div className="hero-disclaimer">Portfólio: agendamentos fictícios, sem cobrança ou atendimento real.
+                {import.meta.env.VITE_FREE_SHOWCASE === 'true' && (
+                  <span className="free-demo-note"> Demonstração gratuita: a primeira abertura pode demorar.
+                  Notificações e lembretes automáticos não são processados neste servidor.</span>
+                )}
+              </div>
             </div>
             <div className="hero-art" aria-hidden="true">
               <div className="art-orbit art-orbit-one" />

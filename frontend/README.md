@@ -10,6 +10,10 @@ As novas listas privadas usam `GET /owner/businesses` e `GET /owner/professional
 
 **Projeto de portfólio:** sem pagamentos, envios de e-mail, notificações reais ou atendimento comercial.
 
+## Demonstração gratuita opcional (não hospedada ainda)
+
+Há uma [configuração de publicação gratuita](../docs/custo-zero-render.md) para React e FastAPI no **mesmo serviço Render Free** com banco externo Neon e Redis Upstash, sem cobrança contratada. O aviso da interface informa que os lembretes de segundo plano **não são processados** nessa hospedagem reduzida. A versão Docker abaixo continua sendo a demonstração completa e reproduzível.
+
 ## Abrir tudo com um comando (Docker)
 
 A maneira mais simples de testar o fluxo completo é iniciar os serviços **API, PostgreSQL, Redis, worker, dispatcher e frontend** ao mesmo tempo:

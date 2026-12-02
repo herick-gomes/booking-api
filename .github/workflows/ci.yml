@@ -136,3 +136,25 @@ jobs:
       - name: Stop disposable services
         if: always()
         run: docker compose --profile web down -v
+  free-showcase-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the $0 static+API demo image
+        run: docker build -f Dockerfile.free-demo -t booking-free-showcase .
+      - name: Smoke check same-origin React + FastAPI with no external credentials
+        run: |
+          docker run -d --name booking-free-showcase             -p 127.0.0.1:18080:10000             --entrypoint uvicorn             booking-free-showcase app.free_demo:app             --host 0.0.0.0 --port 10000 --no-proxy-headers
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:18080/api/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:18080/api/health | grep -q '"status":"ok"'
+          curl -fsS http://127.0.0.1:18080/ | grep -q 'Agenda'
+          curl -fsS http://127.0.0.1:18080/api/openapi.json | grep -q '/bookings'
+      - name: Debug only on failure
+        if: failure()
+        run: docker logs booking-free-showcase
+      - name: Stop demo image
+        if: always()
+        run: docker rm -f booking-free-showcase || true
