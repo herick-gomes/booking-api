@@ -5,7 +5,7 @@ from threading import Barrier
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 
 from app.db import SessionLocal
 from app.main import app
@@ -49,9 +49,12 @@ def test_database_exclusion_without_application_lock(setup, same_customer):
             try:
                 db.commit()
                 return "created"
-            except IntegrityError as exc:
+            except (IntegrityError, OperationalError) as exc:
                 db.rollback()
-                assert exc.orig.sqlstate == "23P01"
+                # PostgreSQL may detect a deadlock while concurrently checking two
+                # exclusion constraints. Either 23P01 or 40P01 rejects the second
+                # direct SQL insert and preserves the no-overlap invariant.
+                assert exc.orig.sqlstate in {"23P01", "40P01"}
                 return "conflict"
 
     with ThreadPoolExecutor(max_workers=2) as pool:
