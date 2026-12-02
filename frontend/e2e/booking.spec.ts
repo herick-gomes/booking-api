@@ -151,12 +151,20 @@ test('owner dashboard: create own business, professional, service and weekly cal
   await page.getByRole('button', { name: 'Salvar horário semanal' }).click()
   await expect(page.getByText('Agenda semanal salva.')).toBeVisible()
 
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto'
+    window.scrollTo(0, 0)
+  })
   await page.screenshot({ path: 'e2e-artifacts/desktop-owner-dashboard.png', fullPage: true, animations: 'disabled' })
   await page.setViewportSize({ width: 390, height: 844 })
   const overflow = await page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth
   )
   expect(overflow, 'Owner dashboard should fit a 390px mobile viewport').toBeLessThanOrEqual(1)
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto'
+    window.scrollTo(0, 0)
+  })
   await page.screenshot({ path: 'e2e-artifacts/mobile-owner-dashboard.png', fullPage: true, animations: 'disabled' })
 
   await page.getByRole('button', { name: 'Sair' }).click()

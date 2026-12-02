@@ -439,13 +439,21 @@ export default function OwnerDashboard({ token, onSessionExpired }: Props) {
                         </div>
                         {windows.map((window, index) => window.weekday === weekday ? (
                           <div className="owner-period" key={index}>
-                            <input type="time" step="900" aria-label={'Início ' + dayName} disabled={saving}
+                            <select aria-label={'Início ' + dayName} disabled={saving}
                               value={minutesToTime(window.start_minute)}
-                              onChange={(e) => setWindow(index, 'start_minute', e.target.value)}/>
+                              onChange={(e) => setWindow(index, 'start_minute', e.target.value)}>
+                              {Array.from({ length: 96 }, (_, slot) => (
+                                <option key={slot} value={minutesToTime(slot * 15)}>{minutesToTime(slot * 15)}</option>
+                              ))}
+                            </select>
                             <span>até</span>
-                            <input type="time" step="900" aria-label={'Fim ' + dayName} disabled={saving}
+                            <select aria-label={'Fim ' + dayName} disabled={saving}
                               value={minutesToTime(window.end_minute)}
-                              onChange={(e) => setWindow(index, 'end_minute', e.target.value)}/>
+                              onChange={(e) => setWindow(index, 'end_minute', e.target.value)}>
+                              {Array.from({ length: 96 }, (_, slot) => (
+                                <option key={slot} value={minutesToTime((slot + 1) * 15)}>{minutesToTime((slot + 1) * 15)}</option>
+                              ))}
+                            </select>
                             <button className="owner-remove" type="button" disabled={saving}
                               aria-label={'Remover período de ' + dayName}
                               onClick={() => setWindows((current) => current.filter((_, pos) => pos !== index))}>×</button>

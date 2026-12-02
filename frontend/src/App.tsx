@@ -166,7 +166,7 @@ function App() {
       setSession({ token: result.access_token, user })
       setAuthOpen(false)
       setPassword('')
-      setNotice('Conta conectada. Agora você pode confirmar seu agendamento.')
+      setNotice(screen === 'owner' ? 'Acesso à gestão liberado.' : 'Conta conectada. Agora você pode confirmar seu agendamento.')
     } catch (err) {
       setAuthError(asMessage(err))
     } finally {
