@@ -1,7 +1,6 @@
 name: Full Stack checks
 on:
   push:
-    branches: [main]
   pull_request:
 permissions:
   contents: read
