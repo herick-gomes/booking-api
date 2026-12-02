@@ -11,7 +11,7 @@
 
 ## Next useful milestone
 
-A React/TypeScript client with public service discovery, a booking calendar, customer appointments and an owner dashboard. Keep business rules in the API and use its generated OpenAPI schema for client types. Add browser tests that exercise a real API and database.
+A React/TypeScript customer client has been started in frontend/: public business/service discovery, API-backed availability, sign-up/sign-in, booking and cancellation. The next iteration is owner management, rescheduling, waitlist UI, generated OpenAPI types, and real-browser tests against disposable PostgreSQL/Redis. Keep business rules in the API.
 
 ## Before a public demonstration
 
