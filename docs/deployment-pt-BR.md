@@ -66,7 +66,7 @@ São preços e políticas de provedores externos, **não uma estimativa garantid
 ```powershell
 docker compose --profile web up -d --build
 docker compose exec api python scripts/demo.py
-docker compose exec api python scripts/seed_showcase.py
+docker compose exec api python -m scripts.seed_showcase
 ```
 
 Visite **http://127.0.0.1:5173**. O catálogo demonstrativo é fictício, e nenhuma mensagem ou pagamento real é enviado. O script de vitrine só é executado manualmente e recusa `ENVIRONMENT=production`.

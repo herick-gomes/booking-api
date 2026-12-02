@@ -20,7 +20,7 @@ Para criar dados fictícios quando o banco estiver vazio:
 
 Para deixar o catálogo mais completo, com três estabelecimentos inteiramente fictícios, execute também:
 
-    docker compose exec api python scripts/seed_showcase.py
+    docker compose exec api python -m scripts.seed_showcase
 
 Esse segundo script é idempotente (pode ser repetido sem duplicar), e só permite execução em ENVIRONMENT=local. Ele nunca é usado automaticamente num banco de produção.
 
