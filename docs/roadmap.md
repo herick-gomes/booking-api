@@ -11,7 +11,7 @@
 
 ## Next useful milestone
 
-A React/TypeScript customer client has been started in frontend/: public business/service discovery, API-backed availability, sign-up/sign-in, booking and cancellation. The next iteration is owner management, rescheduling, waitlist UI, generated OpenAPI types, and real-browser tests against disposable PostgreSQL/Redis. Keep business rules in the API.
+A React/TypeScript customer client is implemented in [frontend/](../frontend/README.md): public discovery, API-backed availability, registration/login, bookings and cancellations. Chromium desktop/mobile tests now exercise the **real Docker API and disposable PostgreSQL/Redis**, including booking creation and cancellation. A local-only showcase seed creates varied fictional services without touching production. The next iteration is owner management, rescheduling, opt-in waitlist UI and generated OpenAPI client types. Keep business rules in the API.
 
 ## Before a public demonstration
 

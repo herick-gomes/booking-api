@@ -71,6 +71,6 @@ Abra **http://127.0.0.1:5173**. Recomendado: Node 22+ com npm 11.6 ou superior. 
 
 ## Escopo ainda pendente
 
-O cliente web não inclui, por enquanto: painel administrativo de estabelecimentos, remarcação, fila de espera pela interface, notificações em tempo real nem testes reais de navegador contra serviços Docker. O backend já contém parte dessas regras; a UI ainda será expandida.
+O cliente web não inclui, por enquanto: painel administrativo de estabelecimentos, remarcação, fila de espera pela interface ou notificações em tempo real. Os testes reais de navegador já estão automatizados no GitHub Actions. O backend já contém parte das regras restantes, e a interface poderá ser expandida.
 
 **Não há deploy público do Booking Full Stack neste passo.** Para publicar, precisamos de hospedagem segura e separada para API, PostgreSQL, Redis, worker e dispatcher, além de HTTPS, origem permitida e uma base isolada com dados fictícios.

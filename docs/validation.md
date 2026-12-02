@@ -26,4 +26,16 @@ The [GitHub Actions workflow](https://github.com/herick-gomes/booking-api/action
 | Timezones | Nonexistent spring-DST times excluded, repeated fall hour remains distinct, offset-crossing rejected |
 | Authentication | Revocation, invalid tokens, password whitespace, throttling and Redis failure |
 
-The suite uses a real disposable PostgreSQL database. It does not substitute SQLite or claim browser/UI validation. Remaining coverage gaps include the dispatcher's perpetual loop and some defensive not-found branches. The HTTP demo and container smoke checks cover startup and wiring separately from pytest.
+The pytest suite uses a real disposable PostgreSQL database, never SQLite. Remaining backend-coverage gaps include the dispatcher's perpetual loop and some defensive not-found branches. HTTP and Docker smoke checks cover startup and wiring separately from pytest.
+
+## Frontend browser validation (added December 2026)
+
+The React UI now has Vitest API/date tests, a TypeScript production build, and Playwright Chromium tests **against the real disposable Docker stack**:
+
+- Desktop: business → professional → service → timezone-aware availability → demo registration/login → booking creation → cancellation.
+- Mobile: service selection, calendar rendering and usable login modal.
+- Responsive overflow checks at 320, 375, 390, 768, 1024 and 1920 px (subject to the latest GitHub Actions run).
+- The UI screenshots are uploaded as temporary GitHub Actions artifacts for visual inspection; they are not mockups or a permanent public deployment.
+- The showcase dataset uses three fictional establishments and is explicitly restricted to local environments.
+
+[First successful browser run](https://github.com/herick-gomes/booking-api/actions/runs/46925118172). See the latest [workflow results](https://github.com/herick-gomes/booking-api/actions/workflows/ci.yml) for ongoing status; this is not a guarantee of production readiness.
