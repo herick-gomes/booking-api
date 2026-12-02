@@ -361,7 +361,7 @@ export default function OwnerDashboard({ language, token, onSessionExpired }: Pr
                     <article className="owner-service" key={service.id}>
                       <div className="owner-service-title">
                         <div><strong>{service.name}</strong>
-                          <small>{service.duration_minutes} minutos · {formatPrice(service.price, locale)}</small>
+                          <small>{service.duration_minutes} {t('minutos')} · {formatPrice(service.price, locale)}</small>
                         </div>
                         <span className={'status ' + (service.active ? 'status-confirmed' : 'status-cancelled')}>
                           {service.active ? t("Ativo") : t("Inativo")}
