@@ -6,7 +6,7 @@ An independent, fictional-data **full-stack appointment scheduling project** for
 
 An appointment looks simple until two people choose the same time. Then someone cancels, a customer on the waitlist has already booked elsewhere, and an old reminder is still in the queue. This project focuses on those situations.
 
-**Portfolio status:** Customer and owner interfaces are implemented and validated with Docker and Playwright. This is a **personal project with fictional data**, not a service used by real businesses. There is **no live public deployment** yet.
+**Portfolio status:** Customer and owner interfaces are implemented and validated with Docker and Playwright. This is a **personal project with fictional data**, not a service used by real businesses. A limited [public demo](https://booking-portfolio-demo-gsy8.onrender.com/) is available on Render Free; the first visit may be slow after inactivity.
 
 **Case study:** [English](docs/portfolio-case-study-en.md) · [Português](docs/portfolio-case-study-pt-BR.md) · [Upwork-ready project text](docs/upwork-portfolio-copy.md)
 
@@ -25,11 +25,13 @@ An appointment looks simple until two people choose the same time. Then someone 
 
 ## React + TypeScript booking interface
 
+The interface supports English, Portuguese and Spanish, with a persistent language selector and localized date and BRL price formats. User-entered names and catalog data are preserved in their original language.
+
 The responsive [web frontend](frontend/README.md) consumes this API's real business, professional, service, availability, authentication and booking endpoints. It supports booking and cancellation for a signed-in demo customer. The backend remains the source of truth, and the frontend has its own build/tests.
 
-**Status:** customer interface and owner management dashboard are integrated on `main` after automated tests. The application is **not yet publicly hosted**. Waitlist signup and rescheduling still have API support but not web forms.
+**Status:** customer interface and owner management dashboard are integrated on `main` after automated tests. The free public showcase is available; the three-language interface (English by default, Portuguese and Spanish) is integrated on `main` and tested in CI. Waitlist signup and rescheduling still have API support but not web forms.
 
-The **Gestão** tab lets signed-in users create their own establishments and professionals, register/edit/disable services, define weekly schedules, and view only bookings for professionals they own. The owner-only endpoints `GET /owner/businesses` and `GET /owner/professionals/{id}/services` protect the management lists.
+The **Management (Gestão / Gestión)** tab lets signed-in users create their own establishments and professionals, register/edit/disable services, define weekly schedules, and view only bookings for professionals they own. The owner-only endpoints `GET /owner/businesses` and `GET /owner/professionals/{id}/services` protect the management lists.
 
 ## Try it locally
 
@@ -121,9 +123,9 @@ ruff format --check .
 
 The CI also checks migration upgrade/downgrade, schema drift, a Docker Compose HTTP flow, and delivery through the separate worker and dispatcher. Initial local validation: **50 tests passed, 97.96% statement coverage**. Coverage is not a claim that every concurrency or production failure has been proven safe.
 
-## Cost-zero hosted showcase (optional)
+## Cost-zero hosted showcase
 
-A single-origin, sleeping **Render Free** demonstration can host the React build and FastAPI against separate **Neon Free** PostgreSQL and **Upstash Free** Redis databases. It does **not** include always-running RQ workers or outbound notifications. This is a proposed deployment, **not a public URL yet**.
+A single-origin, sleeping **Render Free** demonstration can host the React build and FastAPI against separate **Neon Free** PostgreSQL and **Upstash Free** Redis databases. It does **not** include always-running RQ workers or outbound notifications. [Open the limited public demo](https://booking-portfolio-demo-gsy8.onrender.com/). The complete worker/dispatcher architecture remains a local Docker demonstration.
 
 See the [cost-zero deployment checklist (Português)](docs/custo-zero-render.md) and the [full deployment/security notes](docs/deployment-pt-BR.md). No paid services have been provisioned.
 
