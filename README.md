@@ -1,12 +1,16 @@
-# Booking API
+# Booking Full Stack — Appointment Scheduling
 
-[![Backend checks](https://github.com/herick-gomes/booking-api/actions/workflows/ci.yml/badge.svg)](https://github.com/herick-gomes/booking-api/actions/workflows/ci.yml)
+[![Full Stack checks](https://github.com/herick-gomes/booking-api/actions/workflows/ci.yml/badge.svg)](https://github.com/herick-gomes/booking-api/actions/workflows/ci.yml)
 
-An appointment backend for independent professionals: personal trainers, tutors and small studios. Built with **FastAPI, PostgreSQL, SQLAlchemy, Redis and RQ**.
+An independent, fictional-data **full-stack appointment scheduling project** for personal trainers, tutors and small studios. The responsive **React + TypeScript** client is backed by **Python/FastAPI, PostgreSQL, SQLAlchemy, Redis and RQ**. Includes a business-owner management dashboard and real-browser integration tests.
 
 An appointment looks simple until two people choose the same time. Then someone cancels, a customer on the waitlist has already booked elsewhere, and an old reminder is still in the queue. This project focuses on those situations.
 
-It is a portfolio project with fictional data, not a service operating for real businesses. There is no deployed public instance yet.
+**Portfolio status:** Customer and owner interfaces are implemented and validated with Docker and Playwright. This is a **personal project with fictional data**, not a service used by real businesses. There is **no live public deployment** yet.
+
+**Case study:** [English](docs/portfolio-case-study-en.md) · [Português](docs/portfolio-case-study-pt-BR.md) · [Upwork-ready project text](docs/upwork-portfolio-copy.md)
+
+**Explore the app locally:** `docker compose --profile web up -d --build`, then `docker compose exec api python -m scripts.seed_showcase`. Open [React UI](http://127.0.0.1:5173) or [API docs](http://127.0.0.1:8000/docs).
 
 ## What it does
 
@@ -21,7 +25,7 @@ It is a portfolio project with fictional data, not a service operating for real 
 
 ## React + TypeScript booking interface
 
-A new responsive [web frontend](frontend/README.md) consumes this API's real business, professional, service, availability, authentication and booking endpoints. It supports booking and cancellation for a signed-in demo customer. The backend remains the source of truth, and the frontend has its own build/tests.
+The responsive [web frontend](frontend/README.md) consumes this API's real business, professional, service, availability, authentication and booking endpoints. It supports booking and cancellation for a signed-in demo customer. The backend remains the source of truth, and the frontend has its own build/tests.
 
 **Status:** customer interface and owner management dashboard are integrated on `main` after automated tests. The application is **not yet publicly hosted**. Waitlist signup and rescheduling still have API support but not web forms.
 
@@ -34,10 +38,11 @@ Requirements: Git and Docker Desktop with Docker Compose. On Windows, open Docke
 ```bash
 git clone https://github.com/herick-gomes/booking-api.git
 cd booking-api
-docker compose up --build -d
+docker compose --profile web up -d --build
+docker compose exec api python -m scripts.seed_showcase
 ```
 
-Wait for `http://localhost:8000/ready` to return `{"status":"ready"}`, then open [Swagger UI](http://localhost:8000/docs).
+Open the React interface at **http://127.0.0.1:5173**. Confirm readiness with **http://127.0.0.1:8000/ready** and explore the interactive [FastAPI docs](http://127.0.0.1:8000/docs). The optional `web` profile starts Nginx and the built frontend on top of the API, PostgreSQL, Redis, worker and dispatcher.
 
 Run a complete example without copying tokens manually:
 
@@ -50,7 +55,7 @@ The first command creates three temporary demo accounts, a professional and a se
 
 ```bash
 docker compose logs -f api worker dispatcher
-docker compose down
+docker compose --profile web down
 ```
 
 `down` preserves local records in Docker volumes. The example Compose configuration uses local-only credentials and exposes only the API, bound to `127.0.0.1`. It is not a production deployment configuration.
@@ -75,7 +80,7 @@ Read [the architecture and transaction boundaries](docs/architecture.md), [the v
 3. Set weekly hours with `PUT /professionals/{id}/hours`. Monday is `0`; times use minutes after local midnight. `480` means 08:00.
 4. Query `GET /services/{id}/availability?first_day=2026-12-01&days=1` using a date within the next 90 days.
 5. The customer sends a timezone-aware timestamp to `POST /bookings`.
-6. Manage `/bookings/{id}/reschedule`, `/bookings/{id}/cancel`, `/waitlist` and `/notifications`.
+6. Manage `/bookings/{id}/reschedule`, `/bookings/{id}/cancel`, `/waitlist` and `/notifications`. Reminders and waitlist controls are available through the API even where the web UI does not yet expose them.
 
 Use **Authorize** in Swagger UI and paste the token. Login accepts JSON, not an OAuth password form. Catalogues are public; calendars with customer data are owner-only. Collection endpoints use `offset` and `limit` (maximum 100).
 
@@ -84,11 +89,11 @@ A booking payload:
 ```json
 {
   "service_id": 1,
-  "starts_at": "2026-12-01T10:00:00-03:00"
+  "starts_at": "2027-01-15T10:00:00-03:00"
 }
 ```
 
-Replace both values with an actual service and future available time. All prices use BRL decimals. Expected conflicts return `409`, invalid input `422`, missing authentication `401`, and inaccessible private records `404`.
+The date above is only an example. Replace both values with an actual service and **currently available future time**. All prices use BRL decimals. Expected conflicts return `409`, invalid input `422`, missing authentication `401`, and inaccessible private records `404`.
 
 ## Development and tests
 
@@ -126,4 +131,4 @@ This version deliberately has one owner per business, fixed-duration services an
 
 Before public deployment: configure a secret signing key, HTTPS, CORS, a trusted proxy/rate-limit strategy, managed PostgreSQL/Redis, backups and monitoring. `ENVIRONMENT=production` rejects the sample JWT key. The current rate limiter uses the direct peer address and fails closed when Redis is unavailable; behind a proxy, configure trusted client-IP handling before opening registration to the public.
 
-The next useful product step is complete end-to-end validation of the owner dashboard, then a cost-controlled hosted demonstration after safe rate-limit, database and background-job configuration. See [the roadmap](docs/roadmap.md).
+Owner-dashboard end-to-end browser validation is implemented. Next is a cost-controlled hosted demonstration after securing the proxy/rate limit, database and worker processes, followed by optional web forms for rescheduling and waitlists. See [the roadmap](docs/roadmap.md).

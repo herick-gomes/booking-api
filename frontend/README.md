@@ -26,9 +26,9 @@ Para validar separadamente o fluxo técnico de fila de espera, concorrência e n
 
     docker compose exec api python scripts/demo.py
 
-Esse segundo script é idempotente (pode ser repetido sem duplicar), e só permite execução em ENVIRONMENT=local. Ele nunca é usado automaticamente num banco de produção.
+O script `seed_showcase` é idempotente (pode ser repetido sem duplicar) e só permite execução em `ENVIRONMENT=local`. Ele nunca é executado automaticamente em produção.
 
-O script funcional demo.py adiciona registros demonstrativos; não rode repetidamente se não precisar de mais dados. Para encerrar sem apagar volumes e reservas: docker compose --profile web down.
+Já o `scripts/demo.py` cria registros demonstrativos extras em cada execução; não o repita se não precisar de novos dados. Para encerrar sem apagar volumes e reservas: docker compose --profile web down.
 
 **Importante:** a configuração é de desenvolvimento local e usa credenciais locais. Não publique este Compose diretamente na internet. Em produção, seria necessário tratar HTTPS, proxy confiável, rate limiting por cliente, JWT_SECRET, backups e monitoramento.
 
@@ -71,10 +71,10 @@ Abra **http://127.0.0.1:5173**. Recomendado: Node 22+ com npm 11.6 ou superior. 
 - A lista de reservas não fornece o fuso do estabelecimento no payload da API. Por isso, a seção "Meus horários" informa que exibe os horários no fuso do próprio dispositivo.
 - Requisições de cadastro e login estão limitadas por Redis; tentativas em excesso são recusadas pelo servidor.
 - Falhas de rede ou conflito de reservas exibem erros, sem fingir sucesso.
-- O backend e o banco PostgreSQL continuam sendo a fonte de verdade para disponibilidade, reservas e cobrança demonstrativa.
+- O backend e o banco PostgreSQL continuam sendo a fonte de verdade para disponibilidade e reservas. Valores são fictícios, sem cobrança real.
 
 ## Escopo ainda pendente
 
-O cliente web não inclui, por enquanto: painel administrativo de estabelecimentos, remarcação, fila de espera pela interface ou notificações em tempo real. Os testes reais de navegador já estão automatizados no GitHub Actions. O backend já contém parte das regras restantes, e a interface poderá ser expandida.
+O cliente web **já inclui painel administrativo de estabelecimentos** (Gestão). Ainda não possui telas de remarcação, entrada na lista de espera ou notificações em tempo real; algumas dessas regras existem no backend. Testes reais de navegador são automatizados no GitHub Actions.
 
 **Não há deploy público do Booking Full Stack neste passo.** Para publicar, precisamos de hospedagem segura e separada para API, PostgreSQL, Redis, worker e dispatcher, além de HTTPS, origem permitida e uma base isolada com dados fictícios.
