@@ -2,7 +2,11 @@
 
 Interface responsiva para demonstrar os agendamentos da [Booking API](https://github.com/herick-gomes/booking-api).
 
-**Funcionalidades integradas aos endpoints reais:** visualizar estabelecimentos, profissionais e serviços; consultar disponibilidade de um dia; registrar ou acessar uma conta; confirmar agendamento; consultar e cancelar reservas próprias. A disponibilidade e o preço são verificados pelo servidor, nunca inventados pelo navegador.
+**Funcionalidades integradas aos endpoints reais:** visualizar estabelecimentos, profissionais e serviços; consultar disponibilidade de um dia; registrar ou acessar uma conta; confirmar agendamento; consultar e cancelar reservas próprias.
+
+**Painel Gestão (proprietário):** cada conta autenticada pode listar apenas seus estabelecimentos, criar estabelecimentos e profissionais, cadastrar serviços, editar nome/preço, ativar ou desativar serviços, configurar mais de um período de expediente por dia e visualizar as reservas recebidas dos profissionais da própria conta. A API bloqueia mudanças de horários quando existem reservas futuras confirmadas, para não invalidar atendimentos. As telas não permitem apagar empresas ou registros de clientes; consultas exibem apenas o ID do cliente, sem nome ou e-mail.
+
+As novas listas privadas usam `GET /owner/businesses` e `GET /owner/professionals/{id}/services`; profissionais, agenda e serviços continuam validados no servidor. O cadastro de estabelecimentos fica disponível a qualquer conta autenticada nesta **demonstração**, não é um modelo comercial de permissões de equipe. A disponibilidade e o preço são verificados pelo servidor, nunca inventados pelo navegador.
 
 **Projeto de portfólio:** sem pagamentos, envios de e-mail, notificações reais ou atendimento comercial.
 

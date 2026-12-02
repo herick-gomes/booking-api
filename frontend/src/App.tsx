@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { ApiError, bookingApi } from './api'
+import OwnerDashboard from './OwnerDashboard'
 import { addDays, formatDateTime, formatPrice, formatTime, localDay, prettyDay } from './date'
 import type { Booking, Business, Professional, Service, Slot, User } from './types'
 
 type Session = { token: string; user: User }
-type Screen = 'explore' | 'appointments'
+type Screen = 'explore' | 'appointments' | 'owner'
 type AuthMode = 'login' | 'register'
 
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'
@@ -165,7 +166,7 @@ function App() {
       setSession({ token: result.access_token, user })
       setAuthOpen(false)
       setPassword('')
-      setNotice('Conta conectada. Agora você pode confirmar seu agendamento.')
+      setNotice(screen === 'owner' ? 'Acesso à gestão liberado.' : 'Conta conectada. Agora você pode confirmar seu agendamento.')
     } catch (err) {
       setAuthError(asMessage(err))
     } finally {
@@ -243,6 +244,12 @@ function App() {
               setScreen('appointments')
               if (!session) openAuth()
             }}>Meus horários</button>
+            <button type="button" className={screen === 'owner' ? 'nav-active' : ''}
+              onClick={() => {
+                setError('')
+                setScreen('owner')
+                if (!session) openAuth()
+              }}>Gestão</button>
           </nav>
           <div className="account-actions">
             {session ? (
@@ -258,7 +265,7 @@ function App() {
       </header>
 
       <main>
-        <section className="hero">
+        {screen !== 'owner' && <section className="hero">
           <div className="container hero-layout">
             <div className="hero-copy">
               <span className="eyebrow"><span className="live-dot" /> DEMONSTRAÇÃO DE AGENDAMENTO</span>
@@ -279,13 +286,25 @@ function App() {
               <div className="art-spark">✳</div>
             </div>
           </div>
-        </section>
+        </section>}
 
         <div className="container content">
           {notice && <div className="notice notice-success" role="status">{notice}<button type="button" aria-label="Fechar aviso" onClick={() => setNotice('')}>×</button></div>}
           {error && <div className="notice notice-error" role="alert">{error}<button type="button" aria-label="Fechar erro" onClick={() => setError('')}>×</button></div>}
 
-          {screen === 'explore' ? (
+          {screen === 'owner' ? (
+            session ? <OwnerDashboard token={session.token} onSessionExpired={() => {
+              setSession(null)
+              setAppointments([])
+              openAuth()
+            }} /> : (
+              <div className="empty-state roomy">
+                <h2>Gerencie seus atendimentos</h2>
+                <p>Entre ou crie uma conta fictícia para cadastrar estabelecimentos, profissionais e serviços.</p>
+                <button type="button" className="btn btn-primary" onClick={openAuth}>Entrar para gerenciar</button>
+              </div>
+            )
+          ) : screen === 'explore' ? (
             <div className="layout">
               <div className="booking-flow">
                 <div className="section-head">

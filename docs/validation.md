@@ -33,6 +33,7 @@ The pytest suite uses a real disposable PostgreSQL database, never SQLite. Remai
 The React UI now has Vitest API/date tests, a TypeScript production build, and Playwright Chromium tests **against the real disposable Docker stack**:
 
 - Desktop: business → professional → service → timezone-aware availability → demo registration/login → booking creation → cancellation.
+- Owner desktop/mobile: create independent account → own business → professional → service → edit and deactivate/reactivate service → weekly-hours save → logout. New FastAPI tests assert an unrelated account cannot read owner-only businesses or disabled services.
 - Mobile: service selection, calendar rendering and usable login modal.
 - Responsive overflow checks at 320, 375, 390, 768, 1024 and 1920 px (subject to the latest GitHub Actions run).
 - The UI screenshots are uploaded as temporary GitHub Actions artifacts for visual inspection; they are not mockups or a permanent public deployment.

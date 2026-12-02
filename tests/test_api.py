@@ -79,6 +79,27 @@ def test_owner_setup_and_public_catalogue(client, setup):
     assert client.get(f"/professionals/{pro['id']}/services").json()[0]["price"] == "90.50"
 
 
+def test_owner_dashboard_catalogue_is_private_and_lists_inactive_services(client, setup):
+    owner, other_owner = setup["headers"][0], setup["headers"][3]
+    assert client.get("/owner/businesses").status_code == 401
+    assert client.get("/owner/businesses", headers=other_owner).json() == []
+    mine = client.get("/owner/businesses", headers=owner)
+    assert mine.status_code == 200
+    assert [item["name"] for item in mine.json()] == ["Studio Demo"]
+    assert client.get("/owner/businesses?limit=101", headers=owner).status_code == 422
+
+    pro_id = setup["pros"][0]
+    url = f"/owner/professionals/{pro_id}/services"
+    assert client.get(url).status_code == 401
+    assert client.get(url, headers=other_owner).status_code == 404
+    assert client.patch("/services/1", headers=owner, json={"active": False}).status_code == 200
+    assert client.get("/professionals/1/services").json() == []
+    service_list = client.get(url, headers=owner).json()
+    assert len(service_list) == 1
+    assert service_list[0]["active"] is False
+    assert client.get(url + "?limit=101", headers=owner).status_code == 422
+
+
 @pytest.mark.parametrize(
     "path,payload,method",
     [

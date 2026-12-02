@@ -24,3 +24,5 @@ export type Booking = {
   status: 'confirmed' | 'cancelled' | string
   version: number
 }
+
+export type ScheduleWindow = { weekday: number; start_minute: number; end_minute: number }
