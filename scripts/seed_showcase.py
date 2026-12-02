@@ -44,10 +44,8 @@ SHOWCASE = (
 )
 
 
-def main():
-    if get_settings().environment != "local":
-        raise RuntimeError("Fictional showcase data can only be seeded in ENVIRONMENT=local.")
-
+def seed_catalog():
+    """Create idempotent public catalog with random, inaccessible owner password."""
     created = 0
     with SessionLocal.begin() as db:
         username = "showcase_owner"
@@ -101,6 +99,12 @@ def main():
             created += 1
 
     print(f"Showcase seed finished: {created} fictional businesses created (idempotent).")
+
+
+def main():
+    if get_settings().environment != "local":
+        raise RuntimeError("Fictional showcase data can only be seeded in ENVIRONMENT=local.")
+    seed_catalog()
 
 
 if __name__ == "__main__":
