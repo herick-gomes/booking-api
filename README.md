@@ -114,6 +114,10 @@ ruff format --check .
 
 The CI also checks migration upgrade/downgrade, schema drift, a Docker Compose HTTP flow, and delivery through the separate worker and dispatcher. Initial local validation: **50 tests passed, 97.96% statement coverage**. Coverage is not a claim that every concurrency or production failure has been proven safe.
 
+## Hosting readiness
+
+The [public-deployment checklist and December 2026 cost comparison](docs/deployment-pt-BR.md) explain why the complete API + database + Redis + queue workers is not yet on a permanent public URL. No paid service is provisioned by this repository.
+
 ## Scope and next steps
 
 This version deliberately has one owner per business, fixed-duration services and one professional per appointment. It has no payments, recurring appointments, email verification, account recovery, customer UI or real notification provider.
