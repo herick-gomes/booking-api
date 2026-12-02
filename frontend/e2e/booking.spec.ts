@@ -77,3 +77,29 @@ test('mobile: accessible navigation, responsive calendar and usable login dialog
   await page.getByRole('button', { name: 'Fechar autenticação' }).click()
   await expect(page.getByRole('dialog')).toBeHidden()
 })
+
+
+test('responsive breakpoints: no horizontal overflow from 320px to wide monitors', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: /Seu próximo horário/ })).toBeVisible()
+
+  for (const width of [320, 375, 768, 1024, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    const overflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    )
+    expect(overflow, 'Unexpected horizontal scroll at ' + width + 'px').toBeLessThanOrEqual(1)
+
+    if (width === 320 || width === 768) {
+      await page.evaluate(() => {
+        document.documentElement.style.scrollBehavior = 'auto'
+        window.scrollTo(0, 0)
+      })
+      await page.screenshot({
+        path: 'e2e-artifacts/responsive-' + width + '.png',
+        fullPage: false,
+        animations: 'disabled'
+      })
+    }
+  }
+})
