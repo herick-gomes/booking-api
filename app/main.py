@@ -113,6 +113,18 @@ def businesses(db: DB, offset: Page = 0, limit: Limit = 50):
     return db.scalars(select(Business).order_by(Business.id).offset(offset).limit(limit)).all()
 
 
+@app.get("/owner/businesses", response_model=list[s.BusinessOut], tags=["Owner"])
+def owner_businesses(db: DB, user: CurrentUser, offset: Page = 0, limit: Limit = 50):
+    """List only the businesses owned by the current user."""
+    return db.scalars(
+        select(Business)
+        .where(Business.owner_id == user.id)
+        .order_by(Business.id)
+        .offset(offset)
+        .limit(limit)
+    ).all()
+
+
 @app.post("/businesses", response_model=s.BusinessOut, status_code=201, tags=["Owner"])
 def create_business(payload: s.BusinessInput, db: DB, user: CurrentUser):
     item = Business(owner_id=user.id, **payload.model_dump())
@@ -155,6 +167,24 @@ def services(professional_id: int, db: DB, offset: Page = 0, limit: Limit = 50):
     return db.scalars(
         select(Service)
         .where(Service.professional_id == professional_id, Service.active.is_(True))
+        .order_by(Service.id)
+        .offset(offset)
+        .limit(limit)
+    ).all()
+
+
+@app.get(
+    "/owner/professionals/{professional_id}/services",
+    response_model=list[s.ServiceOut],
+    tags=["Owner"],
+)
+def owner_services(professional_id: int, db: DB, user: CurrentUser, offset: Page = 0, limit: Limit = 50):
+    """Unlike the public catalogue, include inactive services for authorized owners."""
+    pro = d.professional(db, professional_id)
+    d.owned(db, pro, user)
+    return db.scalars(
+        select(Service)
+        .where(Service.professional_id == professional_id)
         .order_by(Service.id)
         .offset(offset)
         .limit(limit)
