@@ -12,7 +12,7 @@ describe('owner weekly schedule editor', () => {
   })
 
   it('blocks overlapping working windows even if rows are unsorted', () => {
-    expect(checkWindows([shift(1, 700, 900), shift(1, 540, 720)])).toContain('sobrepostos')
+    expect(checkWindows([shift(1, 705, 900), shift(1, 540, 720)])).toContain('sobrepostos')
   })
 
   it('checks boundaries and 15-minute steps before sending to FastAPI', () => {
