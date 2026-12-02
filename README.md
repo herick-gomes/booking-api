@@ -23,7 +23,9 @@ It is a portfolio project with fictional data, not a service operating for real 
 
 A new responsive [web frontend](frontend/README.md) consumes this API's real business, professional, service, availability, authentication and booking endpoints. It supports booking and cancellation for a signed-in demo customer. The backend remains the source of truth, and the frontend has its own build/tests.
 
-**Status:** local integration MVP on a feature branch, **not** a publicly hosted full-stack demo. The owner dashboard and UI for waitlists and rescheduling are subsequent milestones.
+**Status:** customer interface and owner management dashboard are integrated on `main` after automated tests. The application is **not yet publicly hosted**. Waitlist signup and rescheduling still have API support but not web forms.
+
+The **Gestão** tab lets signed-in users create their own establishments and professionals, register/edit/disable services, define weekly schedules, and view only bookings for professionals they own. The owner-only endpoints `GET /owner/businesses` and `GET /owner/professionals/{id}/services` protect the management lists.
 
 ## Try it locally
 
@@ -120,8 +122,8 @@ The [public-deployment checklist and December 2026 cost comparison](docs/deploym
 
 ## Scope and next steps
 
-This version deliberately has one owner per business, fixed-duration services and one professional per appointment. It has no payments, recurring appointments, email verification, account recovery, customer UI or real notification provider.
+This version deliberately has one owner per business, fixed-duration services and one professional per appointment. It has no payments, recurring appointments, email verification, account recovery or real notification provider. Customer and basic owner web UIs are included. Existing/archived schedules may contain multiple daily windows; the owner editor preserves them and rejects overlaps before sending updates.
 
 Before public deployment: configure a secret signing key, HTTPS, CORS, a trusted proxy/rate-limit strategy, managed PostgreSQL/Redis, backups and monitoring. `ENVIRONMENT=production` rejects the sample JWT key. The current rate limiter uses the direct peer address and fails closed when Redis is unavailable; behind a proxy, configure trusted client-IP handling before opening registration to the public.
 
-The next useful product step is a small React booking interface consuming this API, followed by a hosted demonstration. See [the roadmap](docs/roadmap.md).
+The next useful product step is complete end-to-end validation of the owner dashboard, then a cost-controlled hosted demonstration after safe rate-limit, database and background-job configuration. See [the roadmap](docs/roadmap.md).
