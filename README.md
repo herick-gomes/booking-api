@@ -121,6 +121,12 @@ ruff format --check .
 
 The CI also checks migration upgrade/downgrade, schema drift, a Docker Compose HTTP flow, and delivery through the separate worker and dispatcher. Initial local validation: **50 tests passed, 97.96% statement coverage**. Coverage is not a claim that every concurrency or production failure has been proven safe.
 
+## Cost-zero hosted showcase (optional)
+
+A single-origin, sleeping **Render Free** demonstration can host the React build and FastAPI against separate **Neon Free** PostgreSQL and **Upstash Free** Redis databases. It does **not** include always-running RQ workers or outbound notifications. This is a proposed deployment, **not a public URL yet**.
+
+See the [cost-zero deployment checklist (Português)](docs/custo-zero-render.md) and the [full deployment/security notes](docs/deployment-pt-BR.md). No paid services have been provisioned.
+
 ## Hosting readiness
 
 The [public-deployment checklist and December 2026 cost comparison](docs/deployment-pt-BR.md) explain why the complete API + database + Redis + queue workers is not yet on a permanent public URL. No paid service is provisioned by this repository.

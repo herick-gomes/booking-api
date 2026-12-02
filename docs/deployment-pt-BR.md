@@ -2,6 +2,10 @@
 
 **Situação em 02/12/2026:** interface React, API FastAPI, PostgreSQL, Redis, worker e dispatcher estão integrados e testados localmente com Docker. **Não há serviço público persistente ainda.** A publicação exige decisões de custo e segurança listadas abaixo.
 
+## Alternativa de custo zero
+
+Agora há um [guia de demonstração gratuita com Render Free + Neon Free + Upstash Free](custo-zero-render.md), incluindo o Blueprint `render.yaml`. Essa alternativa **não** mantém worker RQ e dispatcher contínuos e pode ficar indisponível ao exceder a cota dos planos gratuitos. Ela ainda exige cadastro/ligação das contas e validação de segurança. Não foi colocada no ar.
+
 ## O que seria publicado
 
 ```text
