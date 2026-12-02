@@ -109,6 +109,26 @@ jobs:
         run: |
           docker compose exec -T api python scripts/demo.py
           curl --fail --silent --show-error http://127.0.0.1:5173/api/businesses | python3 -c 'import sys,json; b=json.load(sys.stdin); assert isinstance(b,list) and len(b)>0, b; print("Public businesses visible:",len(b))'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Upgrade npm and install browser tests
+        working-directory: frontend
+        run: |
+          npm install -g npm@11.19.1
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Browser verification on actual Docker stack (desktop and mobile)
+        working-directory: frontend
+        run: npm run test:e2e
+      - name: Save real browser screenshots and failed traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: booking-web-browser-captures
+          path: frontend/e2e-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Show logs on failure
         if: failure()
         run: docker compose --profile web logs --no-color

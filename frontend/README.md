@@ -40,6 +40,13 @@ Em **outro terminal**, dentro do mesmo repositório:
 
 Abra **http://127.0.0.1:5173**. Recomendado: Node 22+ com npm 11.6 ou superior. Em máquinas com npm 10, execute npm install -g npm@11.19.1 uma vez antes de instalar dependências, pois certas versões do npm 10 falham ao resolver pacotes do Vitest. O Vite faz proxy de /api para 127.0.0.1:8000, então não é necessário ampliar o CORS do backend para testar localmente.
 
+**Teste automatizado em navegador real:** a CI inicia o conjunto Docker, executa fluxos no Chromium em desktop e celular, cria e cancela uma reserva em conta fictícia e salva capturas temporárias como artefatos de teste (sem expor tokens nem senhas). Para reproduzir localmente com a stack Docker ativa, instale Playwright e o Chromium:
+
+    cd frontend
+    npm install
+    npx playwright install chromium
+    npm run test:e2e
+
 **Testes e build:**
 
     npm test
