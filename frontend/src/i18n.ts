@@ -2,6 +2,8 @@ export type Language = 'en' | 'pt' | 'es'
 export const languageKey = 'booking-language'
 export const locales: Record<Language, string> = { en: 'en-US', pt: 'pt-BR', es: 'es-ES' }
 const messages: Record<string, [string, string]> = {
+"Agendamentos demonstrativos": ["Demo bookings","Reservas de prueba"],
+"Agenda de demonstração: descubra profissionais, veja horários disponíveis e teste reservas simuladas.": ["Booking demo: discover professionals, check availability and try simulated bookings.","Demo de reservas: descubre profesionales, consulta la disponibilidad y prueba reservas simuladas."],
   "Página inicial Agenda": [
     "Agenda home",
     "Inicio de Agenda"
@@ -780,8 +782,54 @@ export function initialLanguage(): Language {
   return 'en'
 }
 
+const serverMessages: Record<string, [string, string]> = {
+  "Invalid credentials.": [
+    "Credenciais inválidas.",
+    "Credenciales inválidas."
+  ],
+  "Dependencies unavailable.": [
+    "Serviços indisponíveis. Tente novamente mais tarde.",
+    "Servicios no disponibles. Inténtalo más tarde."
+  ],
+  "Business not found.": [
+    "Estabelecimento não encontrado.",
+    "Negocio no encontrado."
+  ],
+  "Service not found.": [
+    "Serviço não encontrado.",
+    "Servicio no encontrado."
+  ],
+  "Resolve future appointments before replacing working hours.": [
+    "Resolva os agendamentos futuros antes de alterar os horários de trabalho.",
+    "Resuelve las citas futuras antes de modificar el horario de trabajo."
+  ],
+  "Block would invalidate an existing booking.": [
+    "O bloqueio invalidaria uma reserva existente.",
+    "El bloqueo invalidaría una reserva existente."
+  ],
+  "Block not found.": [
+    "Bloqueio não encontrado.",
+    "Bloqueo no encontrado."
+  ],
+  "Only future confirmed bookings can be changed.": [
+    "Apenas reservas futuras confirmadas podem ser alteradas.",
+    "Solo se pueden modificar reservas futuras confirmadas."
+  ],
+  "Duplicate record or overlapping appointment.": [
+    "Registro duplicado ou agendamento conflitante.",
+    "Registro duplicado o cita superpuesta."
+  ],
+  "Database constraint failure.": [
+    "Falha de validação no banco de dados.",
+    "Error de validación en la base de datos."
+  ]
+}
+
 export function translate(language: Language, text: string): string {
-  if (language === 'pt' || !text) return text
+  if (!text) return text
+  const server = serverMessages[text]
+  if (server) return language === 'en' ? text : server[language === 'pt' ? 0 : 1]
+  if (language === 'pt') return text
   const index = language === 'en' ? 0 : 1
   const exact = messages[text]
   if (exact) return exact[index]
