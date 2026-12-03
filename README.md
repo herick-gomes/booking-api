@@ -25,7 +25,7 @@ An appointment looks simple until two people choose the same time. Then someone 
 
 ## React + TypeScript booking interface
 
-The interface supports English, Portuguese and Spanish, with a persistent language selector and localized date and BRL price formats. User-entered names and catalog data are preserved in their original language.
+The interface supports English (EN-US), Brazilian Portuguese (PT-BR) and Spanish (ES), with a persistent language selector and localized date and BRL price formats. User-entered names and catalog data are preserved in their original language.
 
 The responsive [web frontend](frontend/README.md) consumes this API's real business, professional, service, availability, authentication and booking endpoints. It supports booking and cancellation for a signed-in demo customer. The backend remains the source of truth, and the frontend has its own build/tests.
 
@@ -125,7 +125,7 @@ The CI also checks migration upgrade/downgrade, schema drift, a Docker Compose H
 
 ## Cost-zero hosted showcase
 
-A single-origin, sleeping **Render Free** demonstration can host the React build and FastAPI against separate **Neon Free** PostgreSQL and **Upstash Free** Redis databases. It does **not** include always-running RQ workers or outbound notifications. [Open the limited public demo](https://booking-portfolio-demo-gsy8.onrender.com/). The complete worker/dispatcher architecture remains a local Docker demonstration.
+A single-origin, sleeping **Render Free** demonstration can host the React build and FastAPI against a separate **Neon Free** PostgreSQL database and a small local, nonpersistent Redis process for authentication throttling. It does **not** include always-running RQ workers or outbound notifications. [Open the limited public demo](https://booking-portfolio-demo-gsy8.onrender.com/). The complete worker/dispatcher architecture remains a local Docker demonstration.
 
 See the [cost-zero deployment checklist (Português)](docs/custo-zero-render.md) and the [full deployment/security notes](docs/deployment-pt-BR.md). No paid services have been provisioned.
 
@@ -139,4 +139,4 @@ This version deliberately has one owner per business, fixed-duration services an
 
 Before public deployment: configure a secret signing key, HTTPS, CORS, a trusted proxy/rate-limit strategy, managed PostgreSQL/Redis, backups and monitoring. `ENVIRONMENT=production` rejects the sample JWT key. The current rate limiter uses the direct peer address and fails closed when Redis is unavailable; behind a proxy, configure trusted client-IP handling before opening registration to the public.
 
-Owner-dashboard end-to-end browser validation is implemented. Next is a cost-controlled hosted demonstration after securing the proxy/rate limit, database and worker processes, followed by optional web forms for rescheduling and waitlists. See [the roadmap](docs/roadmap.md).
+Owner-dashboard end-to-end browser validation is implemented. The limited cost-zero showcase is available; before commercial deployment, the proxy/rate-limit strategy, database and worker processes require production review. Web forms for rescheduling and waitlists remain optional future work. See [the roadmap](docs/roadmap.md).

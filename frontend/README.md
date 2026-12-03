@@ -12,9 +12,9 @@ As novas listas privadas usam `GET /owner/businesses` e `GET /owner/professional
 
 ## Demonstração pública gratuita
 
-[Abrir a demonstração](https://booking-portfolio-demo-gsy8.onrender.com/). O código na main oferece inglês (padrão), português e espanhol, com preferência persistida no navegador.
+[Abrir a demonstração](https://booking-portfolio-demo-gsy8.onrender.com/). O código na main oferece inglês (EN-US, padrão), português brasileiro (PT-BR) e espanhol (ES), com preferência persistida no navegador.
 
-Há uma [configuração de publicação gratuita](../docs/custo-zero-render.md) para React e FastAPI no **mesmo serviço Render Free** com banco externo Neon e Redis Upstash, sem cobrança contratada. O aviso da interface informa que os lembretes de segundo plano **não são processados** nessa hospedagem reduzida. A versão Docker abaixo continua sendo a demonstração completa e reproduzível.
+Há uma [configuração de publicação gratuita](../docs/custo-zero-render.md) para React e FastAPI no **mesmo serviço Render Free** com banco externo Neon e Redis local temporário para limitar tentativas de autenticação, sem cobrança contratada. O aviso da interface informa que os lembretes de segundo plano **não são processados** nessa hospedagem reduzida. A versão Docker abaixo continua sendo a demonstração completa e reproduzível.
 
 ## Abrir tudo com um comando (Docker)
 

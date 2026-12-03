@@ -138,20 +138,37 @@ jobs:
         run: docker compose --profile web down -v
   free-showcase-container:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: booking
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: booking_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U booking -d booking_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - name: Build the $0 static+API demo image
         run: docker build -f Dockerfile.free-demo -t booking-free-showcase .
-      - name: Smoke check same-origin React + FastAPI with no external credentials
+      - name: Start actual hosted entrypoint with disposable PostgreSQL and local Redis
         run: |
-          docker run -d --name booking-free-showcase             -p 127.0.0.1:18080:10000             --entrypoint uvicorn             booking-free-showcase app.free_demo:app             --host 0.0.0.0 --port 10000 --no-proxy-headers
-          for i in $(seq 1 40); do
-            if curl -fsS http://127.0.0.1:18080/api/health >/dev/null; then break; fi
+          docker run -d --name booking-free-showcase --add-host=host.docker.internal:host-gateway -p 127.0.0.1:18080:10000 \
+            -e PORT=10000 -e ENVIRONMENT=production -e ENABLE_PUBLIC_SHOWCASE=true \
+            -e JWT_SECRET=ci-only-not-a-production-signing-key-2026 \
+            -e DATABASE_URL=postgresql+psycopg://booking:test-only@host.docker.internal:5432/booking_test \
+            booking-free-showcase
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:18080/api/ready >/dev/null; then break; fi
             sleep 2
           done
-          curl -fsS http://127.0.0.1:18080/api/health | grep -q '"status":"ok"'
+          curl -fsS http://127.0.0.1:18080/api/ready | grep -q '"status":"ready"'
           curl -fsS http://127.0.0.1:18080/ | grep -q 'Agenda'
           curl -fsS http://127.0.0.1:18080/api/openapi.json | grep -q '/bookings'
+      - name: Exercise actual free showcase authentication and booking
+        run: python3 scripts/check_free_showcase.py
       - name: Debug only on failure
         if: failure()
         run: docker logs booking-free-showcase

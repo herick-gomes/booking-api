@@ -1,4 +1,4 @@
-# Cost-zero, limited portfolio demo; requires external free Neon and Upstash.
+# Cost-zero, limited portfolio demo; requires only an external free Neon database.
 # Does NOT provision paid workers, managed databases or persistent volumes.
 services:
   - type: web
@@ -11,8 +11,6 @@ services:
       - key: ENVIRONMENT
         value: production
       - key: DATABASE_URL
-        sync: false
-      - key: REDIS_URL
         sync: false
       - key: JWT_SECRET
         generateValue: true
