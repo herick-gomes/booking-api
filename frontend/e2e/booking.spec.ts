@@ -180,6 +180,7 @@ test('language selector defaults to English and persists Spanish and Portuguese'
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /Your next appointment/ })).toBeVisible()
   const selector = page.getByLabel('Language / Idioma')
+  await expect(selector.locator('option')).toHaveText(['EN-US', 'PT-BR', 'ES'])
   await selector.selectOption('es')
   await expect(page.getByRole('heading', { name: /Tu próxima cita/ })).toBeVisible()
   await page.reload()
