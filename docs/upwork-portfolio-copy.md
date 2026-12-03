@@ -20,6 +20,8 @@ Validated with Pytest, React unit tests, GitHub Actions, Docker Compose and Play
 
 **Technology tags:** React, TypeScript, Python, FastAPI, PostgreSQL, SQLAlchemy, Redis, Docker, REST API, Playwright
 
+**Live demo:** https://booking-portfolio-demo-gsy8.onrender.com/
+
 **Repository:** https://github.com/herick-gomes/booking-api
 
 **Media to upload:** Real screenshots of (1) desktop booking flow, (2) mobile layout, (3) owner dashboard, (4) confirmed test booking. Screenshot source: GitHub Actions `booking-web-browser-captures` artifact; download before it expires. No real user data is shown.
