@@ -262,7 +262,7 @@ function App() {
               }}>{t("Gestão")}</button>
           </nav>
           <div className="account-actions">
-            <label className="language-switch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select aria-label="Language / Idioma" value={language} onChange={(event) => setLanguage(event.target.value as Language)}><option value="en" aria-label="English">EN</option><option value="pt" aria-label="Português">PT</option><option value="es" aria-label="Español">ES</option></select></label>
+            <label className="language-switch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select aria-label="Language / Idioma" value={language} onChange={(event) => setLanguage(event.target.value as Language)}><option value="en" aria-label="English (US)">EN-US</option><option value="pt" aria-label="Português (Brasil)">PT-BR</option><option value="es" aria-label="Español">ES</option></select></label>
             {session ? (
               <>
                 <span className="account-name" title={session.user.username}>{t("Olá,")} {session.user.username}</span>
